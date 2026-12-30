@@ -1,0 +1,9 @@
+{
+    "name": "Components",
+    "description": "Build and edit components v2 messages.",
+    "version": "1.0.0",
+    "intents": [
+        "Guilds",
+        "GuildMessages"
+    ]
+}

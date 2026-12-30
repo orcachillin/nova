@@ -1,0 +1,10 @@
+{
+    "name": "Tickets",
+    "description": "Private-thread support tickets with configurable question forms.",
+    "version": "1.0.0",
+    "intents": [
+        "Guilds",
+        "GuildMessages",
+        "GuildMembers"
+    ]
+}
