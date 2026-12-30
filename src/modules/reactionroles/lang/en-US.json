@@ -1,55 +1,76 @@
 {
     "errors": {
-        "messageNotFound": {
-            "title": "Message not found",
-            "description": "That message ID doesn't corespond with a valid message. Enable Developer tools under Appearence in the settings, then right click the message, and hit \"Copy ID\"."
-        },
-        "invalidEmoji": {
-            "title": "Invalid Emoji",
-            "description": "That's not a valid emoji. Please select either a default emoji or a custom emoji from this server (or another server I'm in) for the reaction."
-        }
+        "noDatabase": "The database is unavailable, so reaction roles can't be changed right now.",
+        "badMessage": "That doesn't look like a message id or a message link.",
+        "badEmoji": "That's not a valid emoji. Use a default emoji, or a custom emoji from a server I'm in.",
+        "messageNotFound": "I couldn't find that message in {{channel}}. Check the id, and that I can read the channel.",
+        "cannotReact": "I couldn't react to that message. Check my permissions in that channel.",
+        "noManageMessages": "Heads up: `add` and `remove` modes clear the member's reaction, which needs the **Manage Messages** permission. Members will have to remove their own reaction until I have it.",
+        "notFound": "There's no reaction role set up for that."
     },
     "commands": {
-        "reactionroleadmin": {
-            "name": "reactionroleadmin",
-            "description": "Manage reaction roles",
-            "set": {
-                "name": "set",
+        "reactionrole": {
+            "name": "reactionrole",
+            "description": "Hand out roles when members react to a message.",
+            "add": {
+                "name": "add",
+                "description": "Bind an emoji on a message to a role.",
                 "options": {
-                    "type": {
-                        "name": "type",
-                        "add": "Add",
-                        "remove": "Remove",
-                        "value": "Value"
-                    },
                     "channel": {
-                        "name": "channel"
+                        "name": "channel",
+                        "description": "The channel the message is in."
                     },
-                    "messageid": {
-                        "name": "messageid"
+                    "message": {
+                        "name": "message",
+                        "description": "Message id or message link."
                     },
                     "emoji": {
-                        "name": "emoji"
+                        "name": "emoji",
+                        "description": "The emoji to react with."
                     },
                     "role": {
-                        "name": "role"
+                        "name": "role",
+                        "description": "The role to hand out."
+                    },
+                    "mode": {
+                        "name": "mode",
+                        "description": "How reacting behaves.",
+                        "toggle": "Toggle",
+                        "add": "Add only",
+                        "remove": "Remove only"
                     }
                 },
-                "success": "Reaction Role Created"
+                "success": "{{emoji}} now gives {{role}} ({{mode}}, {{existing}})."
             },
-            "delete": {
-                "name": "delete",
+            "remove": {
+                "name": "remove",
+                "description": "Remove the reaction role bound to an emoji.",
                 "options": {
                     "channel": {
-                        "name": "channel"
+                        "name": "channel",
+                        "description": "The channel the message is in."
                     },
-                    "messageid": {
-                        "name": "messageid"
+                    "message": {
+                        "name": "message",
+                        "description": "Message id or message link."
                     },
                     "emoji": {
-                        "name": "emoji"
+                        "name": "emoji",
+                        "description": "The emoji to unbind."
                     }
-                }
+                },
+                "success": "Removed the reaction role for {{emoji}}."
+            },
+            "list": {
+                "name": "list",
+                "description": "List the reaction roles on a message.",
+                "title": "Reaction roles",
+                "empty": "No reaction roles on that message."
+            },
+            "clear": {
+                "name": "clear",
+                "description": "Remove every reaction role from a message.",
+                "success": "Removed {{count}} reaction role(s) from that message."
             }
         }
     }
