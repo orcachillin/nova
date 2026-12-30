@@ -5,7 +5,7 @@ import { ChannelType } from "discord.js";
 import { Dvc } from "./entities/dvc.entity.js";
 import EmbedUtil from "../util/util/embed.js";
 import i18next, { t } from "i18next";
-import { GuildConfig } from "../core/entities/demoEntity.js";
+import { GuildConfig } from "../core/entities/guildConfig.entity.js";
 
 export default class VoiceModule extends Module {
 

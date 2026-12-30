@@ -53,11 +53,11 @@ export default class Core {
     })
   }
 
-  public init() {
+  public async init() {
     if (this.config.get("usingDatabase")) {
-      this.db.init();
+      await this.db.init();
     }
 
-    this.bot.init();
+    await this.bot.init();
   }
 }

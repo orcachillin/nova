@@ -16,4 +16,7 @@ let db = Core.db;
 export default Core;
 export { bot, client, db };
 
-Core.init()
+Core.init().catch((err) => {
+    GlobalLogger.error("Core", "Failed to start");
+    GlobalLogger.error("Core", err);
+});

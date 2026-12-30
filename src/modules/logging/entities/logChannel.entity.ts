@@ -1,20 +1,21 @@
-import { Entity, Enum, PrimaryKey, Property } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 
 export enum LogChannelType {
     Message,
-    Member
+    Member,
 }
 
-@Entity()
 export class LogChannel {
-
-    @PrimaryKey()
     channelId!: string;
-
-    @Property()
     guildId!: string;
-
-    @Enum(() => LogChannelType)
-    @Property()
     type!: LogChannelType;
 }
+
+export const LogChannelSchema = defineEntity({
+    class: LogChannel,
+    properties: {
+        channelId: p.string().primary(),
+        guildId: p.string(),
+        type: p.enum(() => LogChannelType),
+    },
+});

@@ -8,8 +8,7 @@ export default class ModalManager {
     this.client.on("interactionCreate", (modal) => {
       if (!modal.isModalSubmit()) return;
 
-      const modalId = modal.customId;
-      const modalFunc = this.modals.get(modalId);
+      const modalFunc = this.findHandler(modal.customId);
       if (!modalFunc) {
         if (Core.config.get("showInteractionHasExpired")) {
           modal.reply({
@@ -29,6 +28,30 @@ export default class ModalManager {
     });
   }
 
+  /**
+   * Exact ids win. Otherwise the longest registered prefix (an id ending in
+   * `:`) that the modal id starts with is used, so a handler can own a family
+   * of unique ids, e.g. `nova:components:modal:item:`.
+   */
+  private findHandler(modalId: string): Function | undefined {
+    const exact = this.modals.get(modalId);
+    if (exact) return exact;
+
+    let match: { id: string; handler: Function } | undefined;
+
+    for (const [id, handler] of this.modals) {
+      if (!id.endsWith(":")) continue;
+      if (!modalId.startsWith(id)) continue;
+      if (!match || id.length > match.id.length) match = { id, handler };
+    }
+
+    return match?.handler;
+  }
+
+  /**
+   * Registers a handler. An id ending in `:` is a prefix and receives every
+   * modal whose id starts with it.
+   */
   public registerModal(id: string, callback: (interaction: ModalSubmitInteraction) => Promise<any>) {
     this.modals.set(id, callback);
   }

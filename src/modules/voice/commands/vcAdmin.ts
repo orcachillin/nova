@@ -5,7 +5,7 @@ import { DvcLobby } from "../entities/dvcLobby.entity.js";
 import EmbedUtil from "../../util/util/embed.js";
 import LanguageLoader from "../../../core/loaders/languageLoader.js";
 import { t } from "i18next";
-import { GuildConfig } from "../../core/entities/demoEntity.js";
+import { GuildConfig } from "../../core/entities/guildConfig.entity.js";
 
 const Command = new SlashCommandBuilder()
     .setName("vcadmin")

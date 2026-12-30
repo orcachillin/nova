@@ -1,16 +1,19 @@
-import { Entity, Index, PrimaryKey, Property } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 
-@Entity()
 export default class ColorRole {
-    @PrimaryKey()
-    roleId: string
-
-    @Property()
-    @Index()
-    guildId: string
+    roleId!: string;
+    guildId!: string;
 
     constructor(guildId: string, roleId: string) {
         this.guildId = guildId;
         this.roleId = roleId;
     }
 }
+
+export const ColorRoleSchema = defineEntity({
+    class: ColorRole,
+    properties: {
+        roleId: p.string().primary(),
+        guildId: p.string().index(),
+    },
+});

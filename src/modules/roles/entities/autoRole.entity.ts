@@ -1,12 +1,14 @@
-import { Entity, PrimaryKey, Property } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 
-@Entity()
 export class AutoRole {
-
-    @PrimaryKey()
     roleId!: string;
-
-    @Property()
     guildId!: string;
-
 }
+
+export const AutoRoleSchema = defineEntity({
+    class: AutoRole,
+    properties: {
+        roleId: p.string().primary(),
+        guildId: p.string(),
+    },
+});

@@ -1,25 +1,22 @@
-import { Entity, PrimaryKey, Property } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 
-@Entity()
 export class RolePickerRole {
-
-    @PrimaryKey()
     roleId!: string;
-
-    @Property()
     guildId!: string;
-
-    @Property()
     name!: string;
-
-    @Property()
     description!: string;
-
-    @Property()
     emoji!: string;
-
-    @Property()
     order!: number;
-
-
 }
+
+export const RolePickerRoleSchema = defineEntity({
+    class: RolePickerRole,
+    properties: {
+        roleId: p.string().primary(),
+        guildId: p.string(),
+        name: p.string(),
+        description: p.string(),
+        emoji: p.string(),
+        order: p.integer(),
+    },
+});

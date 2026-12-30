@@ -1,8 +1,12 @@
-import { Entity, PrimaryKey } from "@mikro-orm/core";
+import { defineEntity, p } from "@mikro-orm/core";
 
-@Entity()
 export class Dvc {
-
-    @PrimaryKey()
     channelId!: string;
 }
+
+export const DvcSchema = defineEntity({
+    class: Dvc,
+    properties: {
+        channelId: p.string().primary(),
+    },
+});
